@@ -18,7 +18,7 @@ curl -i 'http://127.0.0.1:8095/_expo/link?choice=expo-dev-client&platform=ios'
 # [redirect middleware]: Unable to determine redirect location for runtime 'custom' and platform 'ios'
 ```
 
-The same happens in the browser: on the `/_expo/loading` page, the "development build" choice goes to `/_expo/link?choice=expo-dev-client`, which is a 404. Pressing `s` to switch to Expo Go and back behaves the same.
+The same happens in the browser: on the `/_expo/loading` page, the "development build" choice goes to `/_expo/link?choice=expo-dev-client`, which is a 404.
 
 Cause: `canResolveDevClient` in `@expo/cli/src/start/detectDevClient.ts` calls `resolveFrom(projectRoot, 'expo-dev-launcher')`. `expo-dev-launcher` has no `main` or `exports`, so this always throws `MODULE_NOT_FOUND`:
 
